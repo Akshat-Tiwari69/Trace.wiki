@@ -16,6 +16,7 @@ TRACE turns satellite imagery into a routable road network, identifies structura
 - [[Artifacts and Metrics]] — graph files, criticality, and the Resilience Index
 - [[API Reference]] — FastAPI endpoints and upload lifecycle
 - [[Development Guide]] — repository map, tests, branches, and contribution rules
+- [[Operations and Deployment]] — production boundary, configuration, and safe updates
 
 ## The shortest explanation
 
