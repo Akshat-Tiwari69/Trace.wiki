@@ -56,7 +56,7 @@ FastAPI validates the upload and consent, calls authenticated Modal for P1, pers
 ## Deliberate boundaries
 
 - No database or login product.
-- No remote access to a teammate's machine.
+- No remote access to anyone else's machine.
 - Raw/provider imagery, secrets, restricted data, and checkpoints stay out of Git.
 - P2/P3 and the host stay CPU-capable.
 - A higher-scoring graph-first candidate is not deployed because its upstream implementation lacks a published redistribution license.

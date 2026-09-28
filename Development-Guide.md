@@ -50,20 +50,16 @@ Use focused tests while editing, then the full relevant gates before a PR. Never
 
 ## Ownership
 
-| Owner | Default area |
-|---|---|
-| Akshat | P1, data tooling, notebooks, integration, shared config/coordination |
-| Shaivi | P2 graph construction and P3 analysis |
-| Saanvi | FastAPI/web product, design, accessibility |
+Akshat owns and reviews every area: P1, P2/P3, the FastAPI/web product, data tooling, notebooks, deployment and docs.
 
-Current status and any cross-lane coordinator authorization live in [`docs/Tracker.md`](https://github.com/Akshat-Tiwari69/Trace/blob/dev/docs/Tracker.md).
+Current status lives in [`docs/Tracker.md`](https://github.com/Akshat-Tiwari69/Trace/blob/dev/docs/Tracker.md).
 
 ## Git workflow
 
 1. Read Tracker §§0–2, §4, and the active task row.
 2. Fetch the remote and inspect open PR reviews/comments.
 3. Branch from current `dev`, never `main`.
-4. Name the branch `<owner>/<task-id>-<slug>`.
+4. Name the branch `akshat/<task-id>-<slug>`.
 5. Preserve artifact contracts or explicitly coordinate, document, and test a contract change.
 6. Update the Tracker with concise evidence.
 7. Open a PR into `dev` and stop; do not merge on creation.
