@@ -15,7 +15,7 @@ flowchart LR
 
 - **Caddy:** TLS, compression, request-size ceiling, strict Host/SNI behavior, reverse proxy.
 - **FastAPI/Uvicorn:** one loopback-only application worker serving API and static export.
-- **Modal:** authenticated v3.2 road-mask inference; no P2/P3 execution.
+- **Modal:** authenticated `a4-roadseg-v4` road-mask inference (rollback `a4-roadseg-v3.3`); no P2/P3 execution.
 - **Filesystem queue:** restart-safe, single-host job state with atomic claims and age cleanup.
 - **systemd:** application and immutable update services.
 
@@ -36,7 +36,7 @@ Keep secrets in the service environment, never in Git, web bundles, screenshots,
 2. Build/install in a candidate release directory.
 3. Verify imports, static bundle, service configuration, and health before switching.
 4. Switch atomically and restart through the managed service.
-5. Verify exact checkout, `/healthz`, sample data, simulation, strict Host/SNI rejection, listener exposure, and browser console/map rendering.
+5. Verify exact checkout, `/healthz`, the atlas list, a simulation, strict Host/SNI rejection, listener exposure, and browser console/map rendering.
 6. Keep the previous release available for rollback.
 
 Never auto-deploy a moving branch tip and never expose the Uvicorn port publicly.

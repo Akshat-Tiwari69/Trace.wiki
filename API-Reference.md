@@ -2,15 +2,16 @@
 
 The FastAPI boundary serves the static field atlas and a small versioned JSON/GeoJSON API. Interactive OpenAPI is intentionally disabled in production; the schema is available at `/api/v1/openapi.json`.
 
-## Sample and health endpoints
+## Atlas and health endpoints
 
 | Method | Path | Result |
 |---|---|---|
 | `GET` | `/healthz` | `{"status":"ok"}` |
+| `GET` | `/api/v1/aois` | Every registered city atlas, with source, model release and headline stats |
 | `GET` | `/api/v1/aois/{aoi}` | AOI summary, rankings, curve/provenance metadata |
 | `GET` | `/api/v1/aois/{aoi}/graph` | Authoritative GeoJSON; supports ETag/304 caching |
 
-The committed sample AOI is `panaji_demo`.
+AOIs come from the atlas registry, for example `delhi_cp_osm`; request text never becomes a file path.
 
 ## Simulate failures
 
@@ -18,7 +19,7 @@ The committed sample AOI is `panaji_demo`.
 
 ```json
 {
-  "aoi": "panaji_demo",
+  "aoi": "delhi_cp_osm",
   "removed_node_ids": [12, 47]
 }
 ```
@@ -49,6 +50,7 @@ Success returns `202` with a capability-style job ID, status URL, queue position
 | `GET` | `/api/v1/analyses/{job_id}` | queued/running/completed/failed status and queue position |
 | `GET` | `/api/v1/analyses/{job_id}/result` | Completed analysis JSON |
 | `GET` | `/api/v1/analyses/{job_id}/graph` | Completed analysis GeoJSON download |
+| `POST` | `/api/v1/analyses/{job_id}/simulations` | Fail junctions of a completed upload: body `{"removed_node_ids": [..]}`, same rules and rate limit as `/api/v1/simulations` |
 
 Analysis responses use `Cache-Control: no-store`. Unknown or unfinished capabilities do not expose another job's data.
 

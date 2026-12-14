@@ -10,7 +10,7 @@ TRACE turns satellite imagery into a routable road network, identifies structura
 
 ## Start here
 
-- [[Getting Started]] — run the committed sample locally
+- [[Getting Started]] — run the committed city atlases locally
 - [[How TRACE Works]] — architecture and end-to-end data flow
 - [[Using the Field Atlas]] — Explore, Stress, Compare, Recover, export, and uploads
 - [[Artifacts and Metrics]] — graph files, criticality, and the Resilience Index

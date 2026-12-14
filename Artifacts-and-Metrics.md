@@ -10,7 +10,9 @@ TRACE is file-based. Files—not a database—are the stable contracts between p
 | `data/interim/` | P1 mask and sidecars | ignored |
 | `data/processed/` | P2/P3 graphs, tables, successful summaries | ignored by default |
 | `data/outputs/` | Exports and transient upload jobs | ignored |
-| `data/sample/` | Small, license-safe demo contracts/evidence | tracked |
+| `data/atlas/` | OpenStreetMap city atlases served by the app | tracked |
+| `data/atlas_private/` | Imagery city atlases built with the current model | host only |
+| `data/sample/` | Panaji batch/test fixture and its evidence | tracked |
 | `models/` | Checkpoints and training state | ignored |
 
 ## Stable handoffs
@@ -63,6 +65,6 @@ Rules that make comparisons honest:
 
 APLS measures routing similarity to a reference graph. Absolute values are comparable only when data unit, coordinate frame, ground truth, sampling, thresholds, and coverage match. TRACE therefore separates legacy tile-mask APLS from the strict same-chip/vector-GT promotion gate.
 
-Mumbai results are development-benchmark evidence. Current sample artifacts are fingerprinted in `data/sample/panaji_demo_evidence_manifest.json`.
+Mumbai results are development-benchmark evidence. The Panaji fixture's evidence is fingerprinted in `data/sample/panaji_demo_evidence_manifest.json`.
 
 Exact schemas: [`docs/Schema.md`](https://github.com/Akshat-Tiwari69/Trace/blob/dev/docs/Schema.md). Evidence and protocol: [`docs/Evaluation.md`](https://github.com/Akshat-Tiwari69/Trace/blob/dev/docs/Evaluation.md).

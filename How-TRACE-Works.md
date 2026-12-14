@@ -10,7 +10,7 @@ flowchart LR
     P3 --> API["FastAPI · authoritative data API"]
     API --> WEB["Next.js + React + MapLibre field atlas"]
     MODAL["Authenticated Modal GPU"] --> P1
-    SAMPLE["Committed Panaji artifacts"] --> API
+    ATLAS["Committed city atlases"] --> API
 ```
 
 ## Responsibilities
@@ -20,16 +20,16 @@ flowchart LR
 | P1 | PyTorch | Tiled/Hann road segmentation, mask/probability output, provenance |
 | P2 | scikit-image, sknw, NetworkX, GeoPandas/Shapely | Skeleton/MultiGraph construction, safe simplification, explicit corridor-supported healing, GraphML/GeoJSON |
 | P3 | NetworkX | Betweenness, articulation points, bridges, APLS, failure scenarios, resilience curves |
-| API | FastAPI/Uvicorn | Validation, sample artifacts, simulations, upload queue/status/results, static export |
+| API | FastAPI/Uvicorn | Validation, the city-atlas registry, simulations, upload queue/status/results, static export |
 | Web | Next.js 16, React 19, TypeScript, MapLibre | Accessible presentation, map interaction, scenario state, browser-side exports |
 | GPU boundary | Modal | Authenticated P1 inference only |
-| Persistence | Filesystem | Versioned sample evidence and restart-safe, short-lived upload jobs |
+| Persistence | Filesystem | Committed city atlases (`data/atlas/`), host-only imagery atlases, the Panaji batch/test fixture, and restart-safe, short-lived upload jobs |
 
 Python is authoritative for graph construction and metrics. The web client renders and explains those results; it does not silently recompute the science.
 
 ## P1 — road evidence
 
-The production model is the released `a4-roadseg-v3.2` checkpoint (`road_pan.pt`, threshold `0.52`). Blended tiled inference produces a binary road mask and, when available, a probability map, alignment manifest, and provenance record.
+The production model is the released `a4-roadseg-v4` checkpoint (`road_v4.pt`, a U-Net with a MiT-B5 encoder, threshold `0.55`); the rollback is `a4-roadseg-v3.3` (`road_v3_3.pt`, threshold `0.50`). Blended tiled inference produces a binary road mask and, when available, a probability map, alignment manifest, and provenance record.
 
 Model training is pretrained fine-tuning only, PyTorch only. SpaceNet-5 Mumbai is a repeatedly consulted development benchmark, not an untouched final test set.
 
@@ -51,7 +51,11 @@ P3 ranks nodes with betweenness, identifies articulation points and graph-theore
 
 ### Hosted upload
 
-FastAPI validates the upload and consent, calls authenticated Modal for P1, persists a FIFO job, then performs P2/P3 on the CPU application host. Status polling uses capability-style job identifiers; completed JSON and GeoJSON can be downloaded.
+FastAPI validates the upload and consent, calls authenticated Modal for P1, persists a FIFO job, then performs P2/P3 on the CPU application host. Status polling uses capability-style job identifiers; completed JSON and GeoJSON can be downloaded, and the visitor can fail any of the upload's top critical junctions.
+
+### City atlases
+
+`python -m src.pipeline.build_city_atlas` builds one neighbourhood per corpus city, 13 in all: from OpenStreetMap (committed in `data/atlas/`) or from imagery with the current model (kept on the host only). The app opens on a picker over every registered atlas.
 
 ## Deliberate boundaries
 

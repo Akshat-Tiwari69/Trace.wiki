@@ -1,6 +1,6 @@
 # Using the Field Atlas
 
-[Open the live atlas](https://trace.tiwaribabu.in). The default experience uses committed Panaji evidence, so visitors can explore without uploading data.
+[Open the live atlas](https://trace.tiwaribabu.in). It opens on a city picker: 13 neighbourhoods, each as an OpenStreetMap network and as a network extracted from imagery by the current model, with its source, junction count and worst single-junction loss. Opening one starts the studio, so visitors can explore without uploading data.
 
 ## Explore
 
@@ -30,7 +30,7 @@ Remove failed junctions in descending criticality order and watch efficiency rec
 - **GeoJSON:** network geometry plus current scenario state.
 - **CSV:** ranked junction evidence and failure flags.
 
-Sample-mode exports are produced in the browser from already-loaded authoritative data. Uploaded analyses expose server-produced JSON and GeoJSON downloads.
+Atlas exports are produced in the browser from already-loaded authoritative data. Uploaded analyses expose server-produced JSON and GeoJSON downloads.
 
 ## Analyze imagery
 
@@ -39,12 +39,13 @@ Sample-mode exports are produced in the browser from already-loaded authoritativ
 3. Explicitly consent to authenticated external GPU processing.
 4. Follow queued → running → completed/failed status.
 5. Inspect graph size, critical/articulation counts, worst-junction resilience, and the extracted network overlay.
+6. Fail any of the upload's top five critical junctions to see what the network loses.
 
 Uploaded images without georeference remain in honest image/metric-assumption space; the app never invents a CRS.
 
 ## Failure behavior
 
-- Missing sample evidence produces an explicit retryable fatal state.
+- A missing or unloadable atlas produces an explicit retryable fatal state.
 - Simulation errors preserve the current selection.
 - Basemap failures leave the authoritative network usable.
 - Queue pressure reports position rather than launching competing CPU analyses.
